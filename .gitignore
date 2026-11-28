@@ -11,3 +11,4 @@ obj/
 # Supabase CLI
 supabase/.branches/
 supabase/.temp/
+__pycache__/

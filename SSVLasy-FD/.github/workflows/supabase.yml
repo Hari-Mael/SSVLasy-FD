@@ -42,4 +42,4 @@ jobs:
       - name: Appliquer les migrations
         run: supabase db push
       - name: Déployer les Edge Functions
-        run: supabase functions deploy create-member
+        run: supabase functions deploy

@@ -1,0 +1,853 @@
+{
+ "vectors": [
+  {
+   "kind": "morse",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Bonjour le monde",
+   "encoded": "-... --- -. .--- --- ..- .-. / .-.. . / -- --- -. -.. ."
+  },
+  {
+   "kind": "morse",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Ô Été, à Antsirabe 2026 !",
+   "encoded": "--- / . - . / .- / .- -. - ... .. .-. .- -... . / "
+  },
+  {
+   "kind": "morse",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Jeu scout : Sahavola",
+   "encoded": ".--- . ..- / ... -.-. --- ..- - / ... .- .... .- ...- --- .-.. .-"
+  },
+  {
+   "kind": "morse",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Mandeha ny ",
+   "encoded": "-- .- -. -.. . .... .- / -. -.--"
+  },
+  {
+   "kind": "morse",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Zanaka jaza J",
+   "encoded": "--.. .- -. .- -.- .- / .--- .- --.. .- / .---"
+  },
+  {
+   "kind": "morse_lampe",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Bonjour le monde",
+   "encoded": "LAMPE: -... --- -. .--- --- ..- .-. / .-.. . / -- --- -. -.. ."
+  },
+  {
+   "kind": "morse_lampe",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Ô Été, à Antsirabe 2026 !",
+   "encoded": "LAMPE: --- / . - . / .- / .- -. - ... .. .-. .- -... . / "
+  },
+  {
+   "kind": "morse_lampe",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Jeu scout : Sahavola",
+   "encoded": "LAMPE: .--- . ..- / ... -.-. --- ..- - / ... .- .... .- ...- --- .-.. .-"
+  },
+  {
+   "kind": "morse_lampe",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Mandeha ny ",
+   "encoded": "LAMPE: -- .- -. -.. . .... .- / -. -.--"
+  },
+  {
+   "kind": "morse_lampe",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Zanaka jaza J",
+   "encoded": "LAMPE: --.. .- -. .- -.- .- / .--- .- --.. .- / .---"
+  },
+  {
+   "kind": "morse_sifflet",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Bonjour le monde",
+   "encoded": "SIFFLET: -... --- -. .--- --- ..- .-. / .-.. . / -- --- -. -.. ."
+  },
+  {
+   "kind": "morse_sifflet",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Ô Été, à Antsirabe 2026 !",
+   "encoded": "SIFFLET: --- / . - . / .- / .- -. - ... .. .-. .- -... . / "
+  },
+  {
+   "kind": "morse_sifflet",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Jeu scout : Sahavola",
+   "encoded": "SIFFLET: .--- . ..- / ... -.-. --- ..- - / ... .- .... .- ...- --- .-.. .-"
+  },
+  {
+   "kind": "morse_sifflet",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Mandeha ny ",
+   "encoded": "SIFFLET: -- .- -. -.. . .... .- / -. -.--"
+  },
+  {
+   "kind": "morse_sifflet",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Zanaka jaza J",
+   "encoded": "SIFFLET: --.. .- -. .- -.- .- / .--- .- --.. .- / .---"
+  },
+  {
+   "kind": "caesar",
+   "shift": 1,
+   "key": null,
+   "naval": false,
+   "plain": "Bonjour le monde",
+   "encoded": "CPOKPVS MF NPOEF"
+  },
+  {
+   "kind": "caesar",
+   "shift": 1,
+   "key": null,
+   "naval": false,
+   "plain": "Ô Été, à Antsirabe 2026 !",
+   "encoded": "P FUF B BOUTJSBCF 2026"
+  },
+  {
+   "kind": "caesar",
+   "shift": 1,
+   "key": null,
+   "naval": false,
+   "plain": "Jeu scout : Sahavola",
+   "encoded": "KFV TDPVU TBIBWPMB"
+  },
+  {
+   "kind": "caesar",
+   "shift": 1,
+   "key": null,
+   "naval": false,
+   "plain": "Mandeha ny ",
+   "encoded": "NBOEFIB OZ"
+  },
+  {
+   "kind": "caesar",
+   "shift": 1,
+   "key": null,
+   "naval": false,
+   "plain": "Zanaka jaza J",
+   "encoded": "ABOBLB KBAB K"
+  },
+  {
+   "kind": "caesar",
+   "shift": 3,
+   "key": null,
+   "naval": false,
+   "plain": "Bonjour le monde",
+   "encoded": "ERQMRXU OH PRQGH"
+  },
+  {
+   "kind": "caesar",
+   "shift": 3,
+   "key": null,
+   "naval": false,
+   "plain": "Ô Été, à Antsirabe 2026 !",
+   "encoded": "R HWH D DQWVLUDEH 2026"
+  },
+  {
+   "kind": "caesar",
+   "shift": 3,
+   "key": null,
+   "naval": false,
+   "plain": "Jeu scout : Sahavola",
+   "encoded": "MHX VFRXW VDKDYROD"
+  },
+  {
+   "kind": "caesar",
+   "shift": 3,
+   "key": null,
+   "naval": false,
+   "plain": "Mandeha ny ",
+   "encoded": "PDQGHKD QB"
+  },
+  {
+   "kind": "caesar",
+   "shift": 3,
+   "key": null,
+   "naval": false,
+   "plain": "Zanaka jaza J",
+   "encoded": "CDQDND MDCD M"
+  },
+  {
+   "kind": "caesar",
+   "shift": 25,
+   "key": null,
+   "naval": false,
+   "plain": "Bonjour le monde",
+   "encoded": "ANMINTQ KD LNMCD"
+  },
+  {
+   "kind": "caesar",
+   "shift": 25,
+   "key": null,
+   "naval": false,
+   "plain": "Ô Été, à Antsirabe 2026 !",
+   "encoded": "N DSD Z ZMSRHQZAD 2026"
+  },
+  {
+   "kind": "caesar",
+   "shift": 25,
+   "key": null,
+   "naval": false,
+   "plain": "Jeu scout : Sahavola",
+   "encoded": "IDT RBNTS RZGZUNKZ"
+  },
+  {
+   "kind": "caesar",
+   "shift": 25,
+   "key": null,
+   "naval": false,
+   "plain": "Mandeha ny ",
+   "encoded": "LZMCDGZ MX"
+  },
+  {
+   "kind": "caesar",
+   "shift": 25,
+   "key": null,
+   "naval": false,
+   "plain": "Zanaka jaza J",
+   "encoded": "YZMZJZ IZYZ I"
+  },
+  {
+   "kind": "atbash",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Bonjour le monde",
+   "encoded": "YLMQLFI OV NLMWV"
+  },
+  {
+   "kind": "atbash",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Ô Été, à Antsirabe 2026 !",
+   "encoded": "L VGV Z ZMGHRIZYV 2026"
+  },
+  {
+   "kind": "atbash",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Jeu scout : Sahavola",
+   "encoded": "QVF HXLFG HZSZELOZ"
+  },
+  {
+   "kind": "atbash",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Mandeha ny ",
+   "encoded": "NZMWVSZ MB"
+  },
+  {
+   "kind": "atbash",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Zanaka jaza J",
+   "encoded": "AZMZPZ QZAZ Q"
+  },
+  {
+   "kind": "vigenere",
+   "shift": null,
+   "key": "LAMPE",
+   "naval": false,
+   "plain": "Bonjour le monde",
+   "encoded": "MOZYSFR XT QZNPT"
+  },
+  {
+   "kind": "vigenere",
+   "shift": null,
+   "key": "LAMPE",
+   "naval": false,
+   "plain": "Ô Été, à Antsirabe 2026 !",
+   "encoded": "Z EFT E LNFHMCANT 2026"
+  },
+  {
+   "kind": "vigenere",
+   "shift": null,
+   "key": "LAMPE",
+   "naval": false,
+   "plain": "Jeu scout : Sahavola",
+   "encoded": "UEG HGZUF HESAHDPL"
+  },
+  {
+   "kind": "vigenere",
+   "shift": null,
+   "key": "LAMPE",
+   "naval": false,
+   "plain": "Mandeha ny ",
+   "encoded": "XAZSISA ZN"
+  },
+  {
+   "kind": "vigenere",
+   "shift": null,
+   "key": "LAMPE",
+   "naval": false,
+   "plain": "Zanaka jaza J",
+   "encoded": "KAZPOL JMOE U"
+  },
+  {
+   "kind": "vigenere",
+   "shift": null,
+   "key": "sahavola jeu",
+   "naval": false,
+   "plain": "Bonjour le monde",
+   "encoded": "TOUJJIC LN QIFDL"
+  },
+  {
+   "kind": "vigenere",
+   "shift": null,
+   "key": "sahavola jeu",
+   "naval": false,
+   "plain": "Ô Été, à Antsirabe 2026 !",
+   "encoded": "G EAE V OYTBMLSBL 2026"
+  },
+  {
+   "kind": "vigenere",
+   "shift": null,
+   "key": "sahavola jeu",
+   "naval": false,
+   "plain": "Jeu scout : Sahavola",
+   "encoded": "BEB SXCFT BEBSVVLV"
+  },
+  {
+   "kind": "vigenere",
+   "shift": null,
+   "key": "sahavola jeu",
+   "naval": false,
+   "plain": "Mandeha ny ",
+   "encoded": "EAUDZVL NH"
+  },
+  {
+   "kind": "vigenere",
+   "shift": null,
+   "key": "sahavola jeu",
+   "naval": false,
+   "plain": "Zanaka jaza J",
+   "encoded": "RAUAFO UAIE D"
+  },
+  {
+   "kind": "polybius",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Bonjour le monde",
+   "encoded": "12 34 33 24 34 45 42 / 31 15 / 32 34 33 14 15"
+  },
+  {
+   "kind": "polybius",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Ô Été, à Antsirabe 2026 !",
+   "encoded": "34 / 15 44 15 / 11 / 11 33 44 43 24 42 11 12 15 / "
+  },
+  {
+   "kind": "polybius",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Jeu scout : Sahavola",
+   "encoded": "24 15 45 / 43 13 34 45 44 / 43 11 23 11 51 34 31 11"
+  },
+  {
+   "kind": "polybius",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Mandeha ny ",
+   "encoded": "32 11 33 14 15 23 11 / 33 54"
+  },
+  {
+   "kind": "polybius",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Zanaka jaza J",
+   "encoded": "55 11 33 11 25 11 / 24 11 55 11 / 24"
+  },
+  {
+   "kind": "a1z26",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Bonjour le monde",
+   "encoded": "2 15 14 10 15 21 18 / 12 5 / 13 15 14 4 5"
+  },
+  {
+   "kind": "a1z26",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Ô Été, à Antsirabe 2026 !",
+   "encoded": "15 / 5 20 5 / 1 / 1 14 20 19 9 18 1 2 5 / "
+  },
+  {
+   "kind": "a1z26",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Jeu scout : Sahavola",
+   "encoded": "10 5 21 / 19 3 15 21 20 / 19 1 8 1 22 15 12 1"
+  },
+  {
+   "kind": "a1z26",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Mandeha ny ",
+   "encoded": "13 1 14 4 5 8 1 / 14 25"
+  },
+  {
+   "kind": "a1z26",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Zanaka jaza J",
+   "encoded": "26 1 14 1 11 1 / 10 1 26 1 / 10"
+  },
+  {
+   "kind": "reversed",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Bonjour le monde",
+   "encoded": "EDNOM EL RUOJNOB"
+  },
+  {
+   "kind": "reversed",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Ô Été, à Antsirabe 2026 !",
+   "encoded": "6202 EBARISTNA A ETE O"
+  },
+  {
+   "kind": "reversed",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Jeu scout : Sahavola",
+   "encoded": "ALOVAHAS TUOCS UEJ"
+  },
+  {
+   "kind": "reversed",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Mandeha ny ",
+   "encoded": "YN AHEDNAM"
+  },
+  {
+   "kind": "reversed",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Zanaka jaza J",
+   "encoded": "J AZAJ AKANAZ"
+  },
+  {
+   "kind": "otan",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Bonjour le monde",
+   "encoded": "Bravo, Oscar, November, Juliette, Oscar, Uniforme, Roméo, Lima, Echo, Mike, Oscar, November, Delta, Echo"
+  },
+  {
+   "kind": "otan",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Ô Été, à Antsirabe 2026 !",
+   "encoded": "Oscar, Echo, Tango, Echo, Alpha, Alpha, November, Tango, Sierra, India, Roméo, Alpha, Bravo, Echo"
+  },
+  {
+   "kind": "otan",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Jeu scout : Sahavola",
+   "encoded": "Juliette, Echo, Uniforme, Sierra, Charlie, Oscar, Uniforme, Tango, Sierra, Alpha, Hotel, Alpha, Victor, Oscar, Lima, Alpha"
+  },
+  {
+   "kind": "otan",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Mandeha ny ",
+   "encoded": "Mike, Alpha, November, Delta, Echo, Hotel, Alpha, November, Yankee"
+  },
+  {
+   "kind": "otan",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Zanaka jaza J",
+   "encoded": "Zulu, Alpha, November, Alpha, Kilo, Alpha, Juliette, Alpha, Zulu, Alpha, Juliette"
+  },
+  {
+   "kind": "semaphore",
+   "shift": null,
+   "key": null,
+   "naval": true,
+   "plain": "Bonjour le monde",
+   "encoded": "SEM02 SEM15 SEM14 SEM10 SEM15 SEM21 SEM18 SEM12 SEM05 SEM13 SEM15 SEM14 SEM04 SEM05"
+  },
+  {
+   "kind": "semaphore",
+   "shift": null,
+   "key": null,
+   "naval": true,
+   "plain": "Ô Été, à Antsirabe 2026 !",
+   "encoded": "SEM15 SEM05 SEM20 SEM05 SEM01 SEM01 SEM14 SEM20 SEM19 SEM09 SEM18 SEM01 SEM02 SEM05"
+  },
+  {
+   "kind": "semaphore",
+   "shift": null,
+   "key": null,
+   "naval": true,
+   "plain": "Jeu scout : Sahavola",
+   "encoded": "SEM10 SEM05 SEM21 SEM19 SEM03 SEM15 SEM21 SEM20 SEM19 SEM01 SEM08 SEM01 SEM22 SEM15 SEM12 SEM01"
+  },
+  {
+   "kind": "semaphore",
+   "shift": null,
+   "key": null,
+   "naval": true,
+   "plain": "Mandeha ny ",
+   "encoded": "SEM13 SEM01 SEM14 SEM04 SEM05 SEM08 SEM01 SEM14 SEM25"
+  },
+  {
+   "kind": "semaphore",
+   "shift": null,
+   "key": null,
+   "naval": true,
+   "plain": "Zanaka jaza J",
+   "encoded": "SEM26 SEM01 SEM14 SEM01 SEM11 SEM01 SEM10 SEM01 SEM26 SEM01 SEM10"
+  },
+  {
+   "kind": "montre_murale",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Bonjour le monde",
+   "encoded": "? ? ? 91 ? ? ? ? ? ? ? 122 ? ? ? ?"
+  },
+  {
+   "kind": "montre_murale",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Ô Été, à Antsirabe 2026 !",
+   "encoded": "? ? ? ? ? ? 121 ? 121 ? ? ? ? ? 121 ? ? ? ? ? ? ?"
+  },
+  {
+   "kind": "montre_murale",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Jeu scout : Sahavola",
+   "encoded": "91 ? ? ? ? ? ? ? ? ? ? 121 ? 121 92 ? ? 121"
+  },
+  {
+   "kind": "montre_murale",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Mandeha ny ",
+   "encoded": "122 121 ? ? ? ? 121 ? ? 123"
+  },
+  {
+   "kind": "montre_murale",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Zanaka jaza J",
+   "encoded": "? 121 ? 121 ? 121 ? 91 121 ? 121 ? 91"
+  },
+  {
+   "kind": "pyramide",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Bonjour le monde",
+   "encoded": "21-55-54-44-55-66-63-/-52-32-/-53-55-54-31-32"
+  },
+  {
+   "kind": "pyramide",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Ô Été, à Antsirabe 2026 !",
+   "encoded": "55-/-32-65-32-/-11-/-11-54-65-64-43-63-11-21-32-/-77-88-77-84"
+  },
+  {
+   "kind": "pyramide",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Jeu scout : Sahavola",
+   "encoded": "44-32-66-/-64-22-55-66-65-/-64-11-42-11-71-55-52-11"
+  },
+  {
+   "kind": "pyramide",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Mandeha ny ",
+   "encoded": "53-11-54-31-32-42-11-/-54-74"
+  },
+  {
+   "kind": "pyramide",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Zanaka jaza J",
+   "encoded": "75-11-54-11-51-11-/-44-11-75-11-/-44"
+  },
+  {
+   "kind": "code_q",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Bonjour le monde",
+   "encoded": "[?] | [?] | [?]"
+  },
+  {
+   "kind": "code_q",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Ô Été, à Antsirabe 2026 !",
+   "encoded": "[?] | [?] | [?] | [?] | [?]"
+  },
+  {
+   "kind": "code_q",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Jeu scout : Sahavola",
+   "encoded": "[?] | [?] | [?]"
+  },
+  {
+   "kind": "code_q",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Mandeha ny ",
+   "encoded": "QRD | [?]"
+  },
+  {
+   "kind": "code_q",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Zanaka jaza J",
+   "encoded": "[?] | [?] | [?]"
+  },
+  {
+   "kind": "chiffre",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Bonjour le monde",
+   "encoded": "[?] | [?] | [?]"
+  },
+  {
+   "kind": "chiffre",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Ô Été, à Antsirabe 2026 !",
+   "encoded": "[?] | [?] | [?] | [?] | [?]"
+  },
+  {
+   "kind": "chiffre",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Jeu scout : Sahavola",
+   "encoded": "[?] | [?] | [?]"
+  },
+  {
+   "kind": "chiffre",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Mandeha ny ",
+   "encoded": "[?] | [?]"
+  },
+  {
+   "kind": "chiffre",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Zanaka jaza J",
+   "encoded": "[?] | [?] | [?]"
+  },
+  {
+   "kind": "lohateny",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Bonjour le monde",
+   "encoded": "MAIZ ORT MNM RTZ ORT [?] ARV ENV MNF JODI ORT MNM IA MNF"
+  },
+  {
+   "kind": "lohateny",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Ô Été, à Antsirabe 2026 !",
+   "encoded": "ORT MNF NFRI MNF AMI AMI MNM NFRI HSV DL2H ARV AMI MAIZ MNF [?] [?] [?] [?]"
+  },
+  {
+   "kind": "lohateny",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Jeu scout : Sahavola",
+   "encoded": "RTZ MNF [?] HSV [?] ORT [?] NFRI HSV AMI M2A AMI MA2I ORT ENV AMI"
+  },
+  {
+   "kind": "lohateny",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Mandeha ny ",
+   "encoded": "JODI AMI MNM IA MNF M2A AMI MNM 2TI"
+  },
+  {
+   "kind": "lohateny",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Zanaka jaza J",
+   "encoded": "DA AMI MNM AMI R2T AMI RTZ AMI DA AMI RTZ"
+  },
+  {
+   "kind": "code_code",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Bonjour le monde",
+   "encoded": "DINGANA 1 OTAN / ÉTAPE 1 OTAN: Bravo, Oscar, November, Juliette, Oscar, Uniforme, Roméo, Lima, Echo, Mike, Oscar, November, Delta, Echo → DINGANA 2 MORSE / ÉTAPE 2 MORSE: -... --- -. .--- --- ..- .-. / .-.. . / -- --- -. -.. . → DINGANA 3 VOANJO / ÉTAPE 3 VOANJO: jereo p.30 / voir p.30"
+  },
+  {
+   "kind": "code_code",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Ô Été, à Antsirabe 2026 !",
+   "encoded": "DINGANA 1 OTAN / ÉTAPE 1 OTAN: Oscar, Echo, Tango, Echo, Alpha, Alpha, November, Tango, Sierra, India, Roméo, Alpha, Bravo, Echo → DINGANA 2 MORSE / ÉTAPE 2 MORSE: --- / . - . / .- / .- -. - ... .. .-. .- -... . /  → DINGANA 3 VOANJO / ÉTAPE 3 VOANJO: jereo p.30 / voir p.30"
+  },
+  {
+   "kind": "code_code",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Jeu scout : Sahavola",
+   "encoded": "DINGANA 1 OTAN / ÉTAPE 1 OTAN: Juliette, Echo, Uniforme, Sierra, Charlie, Oscar, Uniforme, Tango, Sierra, Alpha, Hotel, Alpha, Victor, Oscar, Lima, Alpha → DINGANA 2 MORSE / ÉTAPE 2 MORSE: .--- . ..- / ... -.-. --- ..- - / ... .- .... .- ...- --- .-.. .- → DINGANA 3 VOANJO / ÉTAPE 3 VOANJO: jereo p.30 / voir p.30"
+  },
+  {
+   "kind": "code_code",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Mandeha ny ",
+   "encoded": "DINGANA 1 OTAN / ÉTAPE 1 OTAN: Mike, Alpha, November, Delta, Echo, Hotel, Alpha, November, Yankee → DINGANA 2 MORSE / ÉTAPE 2 MORSE: -- .- -. -.. . .... .- / -. -.-- → DINGANA 3 VOANJO / ÉTAPE 3 VOANJO: jereo p.30 / voir p.30"
+  },
+  {
+   "kind": "code_code",
+   "shift": null,
+   "key": null,
+   "naval": false,
+   "plain": "Zanaka jaza J",
+   "encoded": "DINGANA 1 OTAN / ÉTAPE 1 OTAN: Zulu, Alpha, November, Alpha, Kilo, Alpha, Juliette, Alpha, Zulu, Alpha, Juliette → DINGANA 2 MORSE / ÉTAPE 2 MORSE: --.. .- -. .- -.- .- / .--- .- --.. .- / .--- → DINGANA 3 VOANJO / ÉTAPE 3 VOANJO: jereo p.30 / voir p.30"
+  }
+ ],
+ "errors": [
+  {
+   "kind": "vakana",
+   "plain": "test",
+   "error": true
+  },
+  {
+   "kind": "semaphore",
+   "naval": false,
+   "plain": "test",
+   "error": true
+  },
+  {
+   "kind": "caesar",
+   "shift": 0,
+   "plain": "test",
+   "error": true
+  },
+  {
+   "kind": "caesar",
+   "shift": 26,
+   "plain": "test",
+   "error": true
+  },
+  {
+   "kind": "vigenere",
+   "key": "123",
+   "plain": "test",
+   "error": true
+  },
+  {
+   "kind": "morse",
+   "plain": "   !!!  ",
+   "error": true
+  }
+ ],
+ "digests": [
+  {
+   "activity_id": "00000000-0000-0000-0000-000000000501",
+   "plain": "Bonjour le monde",
+   "digest": "ef33e3d02ea9da19d5708dea1ef70409fc1011465331b233cddd202e31b05f9a"
+  },
+  {
+   "activity_id": "11111111-2222-3333-4444-555555555555",
+   "plain": "Ô Été 2026",
+   "digest": "4ef02692208840dbc09e8a1c72d7a0a0ca293a527104fee7296e3245fc9b458d"
+  }
+ ],
+ "secret": "fixture-secret"
+}

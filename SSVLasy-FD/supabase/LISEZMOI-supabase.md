@@ -6,7 +6,11 @@ Le backend est entièrement dans Supabase : Postgres (schéma et règles dans `m
 
 - `migrations/` : schéma consolidé, appliqué dans l'ordre des horodatages.
 - `functions/create-member/` : création d'un membre (compte + équipe + responsable légal, en une seule opération).
-- `tests/` : vérifications SQL (quotas, RLS par rôle, équipes, campagnes et activités). À exécuter sur une base locale migrée.
+- `functions/create-staff/` : création d'un chef ou d'un super admin (super admin uniquement).
+- `functions/create-activity/` : création d'une activité (chiffrement, signature de la réponse, solution scellée).
+- `functions/play-activity/` : jeu d'un membre (démarrer, répondre, choisir « refaire » ou « passer »). La réponse est vérifiée en temps constant côté fonction ; la progression est calculée en SQL (`play_start`, `play_submit`, `play_choose`).
+- `functions/_shared/` : chiffrements, tables de jeu et scellement, partagés entre fonctions. `ciphers_test.ts` vérifie le portage contre les sorties du backend Python.
+- `tests/` : vérifications SQL (quotas, RLS par rôle, équipes, campagnes, activités et jeu). À exécuter sur une base locale migrée.
 
 ## Rôles
 
@@ -33,15 +37,24 @@ Les fichiers s'exécutent dans l'ordre de leur nom (préfixes 01, 02, 03) : chaq
 1. Authentication, paramètres : désactiver l'inscription publique (« Allow new users to sign up ») : seuls les RPC et Edge Functions créent des comptes. Longueur minimale du mot de passe : 8.
 2. Dans le dépôt : `supabase init` (répondre non à l'intégration éditeur si proposée), puis `supabase login` et `supabase link --project-ref <ref>`.
 3. `supabase db push` : applique les migrations. Si la base contient déjà l'ancien schéma (tests manuels dans l'éditeur SQL), réinitialisez-la avant (Project Settings, Database).
-4. `supabase functions deploy create-member`.
-5. Premier super admin : Authentication, Users, « Add user » (e-mail réel, mot de passe, compte confirmé). Puis, dans l'éditeur SQL, avec l'UUID du compte :
+4. Secrets des fonctions (ne jamais les committer) :
+
+```
+supabase secrets set ANSWER_HMAC_SECRET="$(openssl rand -base64 48)"
+supabase secrets set SOLUTION_KEY="$(openssl rand -base64 32)"
+```
+
+   `ANSWER_HMAC_SECRET` signe les réponses ; `SOLUTION_KEY` (32 octets, base64) chiffre les solutions. Les perdre rend les solutions existantes illisibles : sauvegardez-les dans un gestionnaire de secrets.
+
+5. `supabase functions deploy`.
+6. Premier super admin (une seule fois, car `create-staff` exige déjà un super admin) : Authentication, Users, « Add user » (e-mail réel, mot de passe, compte confirmé). Puis, dans l'éditeur SQL, avec l'UUID du compte :
 
 ```
 insert into public.profiles (id, role, display_name)
 values ('<uuid>', 'super_admin', 'Nom affiché');
 ```
 
-6. Chefs : même procédure, avec `role = 'chef'`, jusqu'à la création de la fonction `create-staff`.
+7. Chefs : appel de `create-staff` avec le jeton du super admin (`role = 'chef'`).
 
 ## Secrets GitHub (Settings, Secrets and variables, Actions)
 

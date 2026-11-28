@@ -1,25 +1,35 @@
 Modifications à reporter dans le dépôt GitHub Hari-Mael/SSVLasy-FD
 ==================================================================
 
-Les chemins ci-dessous sont relatifs à la racine du dépôt.
+Copiez chaque fichier à son emplacement (les chemins sont relatifs à la racine du dépôt).
 
-A. Fichiers modifiés (remplacer le contenu)
+A. Fichiers modifiés (remplacer)
   .gitignore
   supabase/LISEZMOI-supabase.md
   supabase/functions/create-member/index.ts
 
-B. Fichiers nouveaux (à ajouter)
+B. Fichiers nouveaux (ajouter)
   .github/workflows/supabase.yml
+  supabase/functions/_shared/answer.ts
+  supabase/functions/_shared/ciphers.ts
+  supabase/functions/_shared/ciphers_test.ts
+  supabase/functions/_shared/game_tables.ts
+  supabase/functions/_shared/fixtures/cipher_vectors.json
+  supabase/functions/create-activity/index.ts
+  supabase/functions/create-staff/index.ts
+  supabase/functions/play-activity/index.ts
   supabase/migrations/20261128100000_core_schema.sql
   supabase/migrations/20261128100100_quotas_and_guards.sql
   supabase/migrations/20261128100200_rls_policies.sql
   supabase/migrations/20261128100300_team_management.sql
   supabase/migrations/20261128100400_campaigns_activities.sql
+  supabase/migrations/20261128100500_play.sql
   supabase/tests/01_schema_rls_test.sql
   supabase/tests/02_team_management_test.sql
   supabase/tests/03_campaign_activity_test.sql
+  supabase/tests/04_play_test.sql
 
 C. Fichier supprimé
   supabase/migrations/0001_member_accounts.sql
 
-Ordre d'application : les migrations s'appliquent dans l'ordre de leur nom ; les tests s'exécutent dans l'ordre 01, 02, 03.
+Secrets Supabase à configurer (jamais dans le dépôt) : ANSWER_HMAC_SECRET et SOLUTION_KEY.
