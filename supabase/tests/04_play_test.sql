@@ -52,6 +52,7 @@ end $f$;
 select pg_temp.as_admin();
 select (now() at time zone 'Indian/Antananarivo')::date as today \gset
 
+update public.campaigns set state = 'finished' where owner_id = :'C1' and state = 'running';
 insert into public.campaigns (id, owner_id, name, camp_type, days, start_date, state)
 values (:'PC', :'C1', 'Camp de jeu', 'lehibe', 3, date :'today', 'running');
 insert into public.activities (id, campaign_id, title, day, slot_start, slot_end, points, cipher, encoded_text, status) values
