@@ -71,12 +71,12 @@ Deno.serve(async (request: Request): Promise<Response> => {
 
   const { data: profile } = await admin
     .from("profiles")
-    .select("role, active, animator_of")
+    .select("role, active")
     .eq("id", userId)
     .maybeSingle();
-  const isStaff = profile?.active && (profile.role === "chef" || profile.role === "super_admin" || profile.role === "animateur");
+  const isStaff = profile?.active && (profile.role === "chef" || profile.role === "super_admin");
   if (!isStaff) {
-    return json({ error: "Réservé aux chefs, animateurs et super admin" }, 403);
+    return json({ error: "Réservé aux chefs et au super admin" }, 403);
   }
 
   let body: Record<string, unknown>;
@@ -126,8 +126,7 @@ Deno.serve(async (request: Request): Promise<Response> => {
     .select("owner_id, state, days")
     .eq("id", campaignId)
     .maybeSingle();
-  const isOwner = profile.role === "super_admin" || campaign?.owner_id === userId
-    || (profile.role === "animateur" && campaign?.owner_id === profile.animator_of);
+  const isOwner = profile.role === "super_admin" || campaign?.owner_id === userId;
   if (!campaign || !isOwner) {
     return json({ error: "Campagne introuvable" }, 404);
   }
