@@ -19,6 +19,7 @@ const MESSAGES: Readonly<Record<string, string>> = {
   NUIT_RESERVEE: "Activité de nuit réservée aux équipes ayant terminé les tâches du jour",
   AUCUNE_ERREUR: "Aucune erreur : pas de choix à faire",
   CHOIX_INDISPONIBLE: "Ce choix n'est pas disponible à ce stade",
+  ESSAI_NON_DEMARRE: "Démarrez d'abord l'essai avant de répondre",
 };
 
 function json(body: unknown, status = 200): Response {
