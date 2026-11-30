@@ -1,0 +1,13 @@
+Pouvoirs du super admin et lecture des messages
+===============================================
+
+A. Fichiers modifiés (remplacer)
+  supabase/functions/create-member/index.ts
+
+B. Fichiers nouveaux (ajouter)
+  supabase/migrations/20261128101000_super_admin_pouvoirs.sql
+  supabase/functions/read-solution/index.ts
+  supabase/tests/08_super_admin_test.sql
+
+Ordre : la migration 20261128101000 s'applique après 20261128100900 (fichiers 0800 et 0900 supprimés précédemment).
+Secret à configurer : SOLUTION_KEY (déjà requis par create-activity).

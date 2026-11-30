@@ -67,15 +67,15 @@ Deno.serve(async (request: Request): Promise<Response> => {
   if (userError || !userData.user) {
     return json({ error: "Authentification invalide" }, 401);
   }
-  const chefId = userData.user.id;
+  const callerId = userData.user.id;
 
-  const { data: chef } = await admin
+  const { data: caller } = await admin
     .from("profiles")
     .select("role, active")
-    .eq("id", chefId)
+    .eq("id", callerId)
     .maybeSingle();
-  if (!chef || !chef.active || chef.role !== "chef") {
-    return json({ error: "Réservé aux chefs" }, 403);
+  if (!caller || !caller.active || (caller.role !== "chef" && caller.role !== "super_admin")) {
+    return json({ error: "Réservé aux chefs et au super admin" }, 403);
   }
 
   let body: Record<string, unknown>;
@@ -83,6 +83,11 @@ Deno.serve(async (request: Request): Promise<Response> => {
     body = await request.json();
   } catch {
     return json({ error: "Corps de requête invalide" }, 400);
+  }
+
+  const chefId = caller.role === "super_admin" ? String(body.chef_id ?? "") : callerId;
+  if (!UUID_PATTERN.test(chefId)) {
+    return json({ error: "Chef invalide" }, 422);
   }
 
   const teamId = String(body.team_id ?? "");
