@@ -38,8 +38,12 @@ namespace Sahavola.Backend
 
     public sealed record ResultatReponse(string Issue, ProgressionDto Progression);
 
+    public sealed record ProfilDto(string Id, string Role, string NomAffiche, bool Actif);
+
     public sealed class SupabaseClient : IDisposable
     {
+        private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true };
+
         private readonly HttpClient _http;
         private readonly string _baseUrl;
         private readonly string _cleAnon;
@@ -236,6 +240,32 @@ namespace Sahavola.Backend
         {
             if (string.IsNullOrEmpty(heure)) return "";
             return heure.Length >= 5 ? heure[..5] : heure;
+        }
+
+        public Task<BackendSession> ConnecterAsync(string identifiant, string motDePasse, CancellationToken ct = default)
+            => SeConnecterAsync(IdentifiantConnexion.EmailDepuisIdentifiant(identifiant), motDePasse, ct);
+
+        public async Task<ProfilDto> ObtenirProfilAsync(CancellationToken ct = default)
+        {
+            var session = Session ?? throw new BackendException(HttpStatusCode.Unauthorized, "Connexion requise");
+            var chemin = "/rest/v1/profiles"
+                + $"?id=eq.{Uri.EscapeDataString(session.UserId)}"
+                + "&select=id,role,display_name,active";
+
+            using var requete = RequeteAuthentifiee(HttpMethod.Get, chemin, null);
+            using var doc = JsonDocument.Parse(await EnvoyerAsync(requete, ct));
+            var liste = doc.RootElement;
+            if (liste.GetArrayLength() == 0)
+            {
+                throw new BackendException(HttpStatusCode.Forbidden, "Profil introuvable pour ce compte");
+            }
+
+            var profil = liste[0];
+            return new ProfilDto(
+                profil.GetProperty("id").GetString() ?? "",
+                profil.GetProperty("role").GetString() ?? "",
+                profil.GetProperty("display_name").GetString() ?? "",
+                profil.GetProperty("active").GetBoolean());
         }
 
         public void Dispose() => _http.Dispose();
