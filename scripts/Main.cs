@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using Sahavola.Backend;
 
 namespace Sahavola
 {
@@ -10,6 +11,7 @@ namespace Sahavola
     {
         private const string Racine = "RootVBox/ContentScroll/Content/";
         private const string FichierSession = "user://sahavola_session.cfg";
+        private SupabaseClient? _serveur;
         private const float LargeurLibelle = 240f;
         private const float HauteurChamp = 40f;
         private const string BarreOnglets = "RootVBox/TabScroll/TabBar/";
@@ -898,16 +900,53 @@ namespace Sahavola
             N<Label>("LblAuthMsg").Text = "";
         }
 
-        private void OnConnexion()
+        private async void OnConnexion()
         {
-            if (!OuvrirStockage()) return;
-            string message = _gm.Login(N<LineEdit>("EditLoginPseudo").Text, N<LineEdit>("EditLoginPass").Text);
-            N<Label>("LblAuthMsg").Text = message;
-            if (_gm.CurrentUser == null) return;
-            MemoriserPseudo(N<LineEdit>("EditLoginPseudo").Text.Trim());
-            N<LineEdit>("EditLoginPass").Text = "";
-            AppliquerSession();
+            string identifiant = N<LineEdit>("EditLoginPseudo").Text.Trim();
+            string motDePasse = N<LineEdit>("EditLoginPass").Text;
+            N<Label>("LblAuthMsg").Text = "Connexion au serveur…";
+            try
+            {
+                SupabaseClient serveur = ClientServeur();
+                await serveur.ConnecterAsync(identifiant, motDePasse);
+                ProfilDto profil = await serveur.ObtenirProfilAsync();
+                if (!profil.Actif)
+                {
+                    serveur.SeDeconnecter();
+                    N<Label>("LblAuthMsg").Text = "Compte désactivé : contactez votre chef";
+                    return;
+                }
+                _gm.OuvrirSessionDistante(profil.NomAffiche, RoleDepuisServeur(profil.Role));
+                MemoriserPseudo(identifiant);
+                N<LineEdit>("EditLoginPass").Text = "";
+                AppliquerSession();
+            }
+            catch (BackendException erreur)
+            {
+                N<Label>("LblAuthMsg").Text = erreur.Message;
+            }
         }
+
+        private SupabaseClient ClientServeur()
+        {
+            if (_serveur != null) return _serveur;
+            if (!FileAccess.FileExists("res://supabase.json"))
+            {
+                throw new BackendException(
+                    System.Net.HttpStatusCode.InternalServerError,
+                    "Configuration serveur absente de l'application");
+            }
+            SupabaseConfig config = SupabaseConfig.Depuis(FileAccess.GetFileAsString("res://supabase.json"));
+            _serveur = new SupabaseClient(config.Url, config.CleAnon);
+            return _serveur;
+        }
+
+        private static Role RoleDepuisServeur(string role) => role switch
+        {
+            "super_admin" => Role.SuperAdmin,
+            "chef" => Role.Chef,
+            _ => Role.Membre
+        };
 
         private void OnDemandeCreation()
         {
@@ -940,6 +979,7 @@ namespace Sahavola
 
         private void OnDeconnexion()
         {
+            _serveur?.SeDeconnecter();
             _gm.Logout();
             _activiteAffichee = null;
             _finMasquee = false;

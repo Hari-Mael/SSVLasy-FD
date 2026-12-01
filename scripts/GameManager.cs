@@ -215,6 +215,12 @@ namespace Sahavola
             CurrentUser = null;
         }
 
+        public void OuvrirSessionDistante(string pseudo, Role role)
+        {
+            CurrentUser = new User { Pseudo = pseudo, Role = role, Statut = StatutCompte.Valide };
+            AddAudit("LOGIN_SERVEUR", pseudo);
+        }
+
         public bool CheckQuota(string equipe, string parrain, out string err)
         {
             err = "";
