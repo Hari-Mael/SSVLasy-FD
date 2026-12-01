@@ -30,6 +30,7 @@ begin
     perform set_config('request.jwt.claim.sub', '', false);
 end $$;
 
+
 \set C1 '00000000-0000-0000-0000-000000000002'
 \set C2 '00000000-0000-0000-0000-000000000003'
 \set M1 '00000000-0000-0000-0000-000000000011'
@@ -63,7 +64,7 @@ select pg_temp.as_user(:'M1');
 select pg_temp.expect_error(format($q$select public.advance_day(%L)$q$, :'CL'), 'NON_AUTORISE');
 
 select pg_temp.as_admin();
-update public.team_camp_state set wood = 100, water = 50, food = 20 where team_id = :'T1';
+update public.team_camp_state set wood = 100, water = 50, food = 20, fire = 1000 where team_id = :'T1';
 update public.team_members set energy = 40 where team_id = :'T1';
 select pg_temp.as_user(:'C1');
 select public.advance_day(:'CL');

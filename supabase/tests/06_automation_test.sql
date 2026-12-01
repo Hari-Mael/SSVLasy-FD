@@ -48,7 +48,7 @@ update public.campaigns set state = 'finished' where owner_id = :'C1' and state 
 insert into public.campaigns (id, owner_id, name, camp_type, days, start_date, state, current_day, weather)
 values (:'CL', :'C1', 'Camp auto', 'lehibe', 5, (:'today'::date - 1), 'running', 1, 'chaleur');
 update public.game_config set day_advance_time = '00:00';
-update public.team_camp_state set wood = 100, water = 50, food = 20, missed_meal_days = 0, blocked_since = null, sick = false where team_id = :'T1';
+update public.team_camp_state set wood = 100, water = 50, food = 20, fire = 1000, missed_meal_days = 0, blocked_since = null, sick = false where team_id = :'T1';
 update public.team_members set energy = 100 where team_id = :'T1';
 
 select public.auto_advance_days();
