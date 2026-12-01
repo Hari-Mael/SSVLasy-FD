@@ -40,7 +40,8 @@ jobs:
         run: |
           $godot = (Get-ChildItem C:\godot -Recurse -Filter "Godot_v4.3-stable_mono_win64_console.exe" | Select-Object -First 1).FullName
           New-Item -ItemType Directory -Force -Path build | Out-Null
-          & $godot --headless --path . --export-release "Windows Desktop" build/Sahavola.exe
+          $p = Start-Process -FilePath $godot -ArgumentList '--headless','--path','.','--export-release','Windows Desktop','build/Sahavola.exe' -PassThru -NoNewWindow
+          if (-not $p.WaitForExit(900000)) { Write-Host "Godot n'a pas fini dans le délai : arrêt forcé"; $p.Kill() }
           if (-not (Test-Path build/Sahavola.exe)) { throw "L'export n'a pas produit Sahavola.exe" }
 
       - uses: actions/upload-artifact@v4
