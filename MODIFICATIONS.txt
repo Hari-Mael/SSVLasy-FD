@@ -1,0 +1,8 @@
+APK bloqué (job annulé après 45 min) : correction
+=================================================
+
+A. Fichiers modifiés (remplacer)
+  scripts/Main.cs              (retrait de l'appel de diagnostic au démarrage, ligne 202)
+  .github/workflows/build-android.yml   (délais timeout 300 s et 900 s autour de Godot)
+
+Après le push, relancez « Construire l'APK Android ».

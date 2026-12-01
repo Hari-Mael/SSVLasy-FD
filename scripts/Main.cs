@@ -199,7 +199,6 @@ namespace Sahavola
             _resp.OnResolutionChangee += AppliquerResponsive;
             AppliquerResponsive(_resp.TypeActuel, _resp.OrientationActuelle, _resp.FacteurEchelle);
             AppliquerSession();
-            Callable.From(DiagnostiquerMiseEnPage).CallDeferred();
         }
 
         public override void _ExitTree()
