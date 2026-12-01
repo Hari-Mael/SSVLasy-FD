@@ -63,7 +63,7 @@ jobs:
         run: |
           godot_bin=$(find "$HOME/godot" -type f -name 'Godot_v4.3-stable_mono_linux*' ! -name '*.zip' | grep -v console | head -n 1)
           chmod +x "$godot_bin"
-          "$godot_bin" --headless --path . --install-android-build-template
+          timeout -s KILL 300 "$godot_bin" --headless --path . --install-android-build-template || echo "Godot arrêté (code $?) : vérification du modèle"
           test -d android/build || { echo "Modèle de build Android non installé"; exit 1; }
 
       - name: Exporter l'APK
@@ -71,8 +71,9 @@ jobs:
           godot_bin=$(find "$HOME/godot" -type f -name 'Godot_v4.3-stable_mono_linux*' ! -name '*.zip' | grep -v console | head -n 1)
           chmod +x "$godot_bin"
           mkdir -p build
-          "$godot_bin" --headless --path . --export-debug "Android" build/Sahavola.apk
+          timeout -s KILL 900 "$godot_bin" --headless --path . --export-debug "Android" build/Sahavola.apk || echo "Export arrêté (code $?) : vérification de l'APK"
           if [ ! -f build/Sahavola.apk ]; then echo "L'export n'a pas produit l'APK"; exit 1; fi
+          unzip -tq build/Sahavola.apk > /dev/null || { echo "APK invalide"; exit 1; }
 
       - uses: actions/upload-artifact@v4
         with:
