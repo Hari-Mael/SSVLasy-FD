@@ -68,6 +68,8 @@ select public.auto_mark_sick();
 select pg_temp.check_count('maladie automatique après 30 min', (select count(*) from public.team_camp_state where team_id = :'T1' and sick), 1);
 update public.team_camp_state set blocked_since = null, sick = false where team_id = :'T1';
 
+select pg_temp.as_admin();
+update public.team_members set is_rapporteur = true where user_id = :'M1';
 select pg_temp.as_user(:'M1');
 select pg_temp.expect_error($q$select public.submit_report('   ')$q$, 'RAPPORT_VIDE');
 select pg_temp.expect_error(format($q$select public.submit_report(%L)$q$, repeat('a', 2001)), 'RAPPORT_TROP_LONG');

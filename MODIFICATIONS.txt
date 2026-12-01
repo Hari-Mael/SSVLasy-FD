@@ -1,0 +1,14 @@
+Rapporteur : cinquième membre de l'équipe
+=========================================
+
+A. Fichiers modifiés (remplacer)
+  supabase/tests/06_automation_test.sql
+
+B. Fichiers nouveaux (ajouter)
+  supabase/migrations/20261128101200_rapporteur.sql
+  supabase/tests/09_rapporteur_test.sql
+
+C. Fichier à supprimer du dépôt (note interne)
+  MODIFICATIONS.txt (à la racine)
+
+Ordre : la migration 20261128101200 s'applique après 20261128101100.
