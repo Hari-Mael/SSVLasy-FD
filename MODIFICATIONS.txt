@@ -1,0 +1,12 @@
+Le feu : quatrième corvée
+=========================
+
+B. Fichiers nouveaux (ajouter)
+  supabase/migrations/20261128101300_feu_enum.sql
+  supabase/migrations/20261128101400_feu.sql
+  supabase/tests/10_feu_test.sql
+
+C. Fichier à supprimer du dépôt (note interne)
+  MODIFICATIONS.txt (à la racine)
+
+Ordre : 20261128101300 (valeur d'enum seule) puis 20261128101400, après 20261128101200.
