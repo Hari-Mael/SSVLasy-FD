@@ -59,20 +59,31 @@ jobs:
             exit 1
           fi
 
-      - name: Installer le modèle de build Android (équivalent du menu Projet)
+      - name: Installer le modèle de build Android (extraction directe, sans lancer Godot)
         run: |
-          godot_bin=$(find "$HOME/godot" -type f -name 'Godot_v4.3-stable_mono_linux*' ! -name '*.zip' | grep -v console | head -n 1)
-          chmod +x "$godot_bin"
-          timeout -s KILL 300 "$godot_bin" --headless --path . --install-android-build-template || echo "Godot arrêté (code $?) : vérification du modèle"
-          test -d android/build || { echo "Modèle de build Android non installé"; exit 1; }
+          src=$(find "$RUNNER_TEMP/tpl" -name 'android_source.zip' | head -n 1)
+          test -n "$src" || { echo "android_source.zip introuvable dans les modèles d'export"; exit 1; }
+          mkdir -p android/build
+          unzip -q "$src" -d android/build
+          echo "4.3.stable" > android/.build_version
+          test -f android/build/build.gradle || { echo "Modèle Android incomplet"; ls android/build; exit 1; }
 
       - name: Exporter l'APK
         run: |
           godot_bin=$(find "$HOME/godot" -type f -name 'Godot_v4.3-stable_mono_linux*' ! -name '*.zip' | grep -v console | head -n 1)
           chmod +x "$godot_bin"
           mkdir -p build
-          timeout -s KILL 900 "$godot_bin" --headless --path . --export-debug "Android" build/Sahavola.apk || echo "Export arrêté (code $?) : vérification de l'APK"
-          if [ ! -f build/Sahavola.apk ]; then echo "L'export n'a pas produit l'APK"; exit 1; fi
+          rm -f build/Sahavola.apk
+          "$godot_bin" --headless --path . --export-debug "Android" build/Sahavola.apk > export.log 2>&1 &
+          pid=$!
+          for i in $(seq 1 180); do
+            if [ -s build/Sahavola.apk ]; then sleep 20; break; fi
+            if ! kill -0 "$pid" 2>/dev/null; then break; fi
+            sleep 5
+          done
+          kill -9 "$pid" 2>/dev/null || true
+          tail -n 40 export.log
+          test -s build/Sahavola.apk || { echo "L'export n'a pas produit l'APK"; exit 1; }
           unzip -tq build/Sahavola.apk > /dev/null || { echo "APK invalide"; exit 1; }
 
       - uses: actions/upload-artifact@v4
