@@ -65,7 +65,7 @@ jobs:
           test -n "$src" || { echo "android_source.zip introuvable dans les modèles d'export"; exit 1; }
           mkdir -p android/build
           unzip -q "$src" -d android/build
-          echo "4.3.stable" > android/.build_version
+                    echo "4.3.stable.mono" > android/.build_version
           test -f android/build/build.gradle || { echo "Modèle Android incomplet"; ls android/build; exit 1; }
 
       - name: Exporter l'APK
